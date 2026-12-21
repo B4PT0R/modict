@@ -368,3 +368,9 @@ def test_ensure_absolute_accepts_absolute_and_rejects_relative_paths():
     assert ensure_absolute("$.users[0].name") == "$.users[0].name"
     with pytest.raises(ValueError, match="absolute"):
         ensure_absolute("users[0].name")
+
+
+@pytest.mark.parametrize('key', ['été', '東京', 'where', 'wherenot', "a.b'c", 'a\\b'])
+def test_rendered_path_round_trips_through_jsonpath(key):
+    path = Path(('app', key))
+    assert tuple(Path(str(path))) == tuple(path)

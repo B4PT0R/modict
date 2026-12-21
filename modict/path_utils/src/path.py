@@ -497,7 +497,7 @@ class Path:
             if isinstance(key, int):
                 parts.append(f"[{key}]")
             else:
-                if is_identifier(key):
+                if key.isascii() and is_identifier(key) and key not in {"where", "wherenot"}:
                     parts.append(f".{key}")
                 else:
                     parts.append(f"['{_escape_single_quoted(key)}']")
