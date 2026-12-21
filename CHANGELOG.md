@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 - 2026-12-21
+
+- Fix `Path` round trips for Unicode identifiers and the reserved words `where` and `wherenot` by quoting them in JSONPath output.
+
 ## 0.5.0 - 2026-10-27
 
 ### Breaking changes
